@@ -1,0 +1,11 @@
+---
+- name: Install Chrony
+  ansible.builtin.package:
+    name: chrony
+    state: present
+
+- name: Ensure Chrony service is running and enabled
+  ansible.builtin.service:
+    name: chronyd
+    state: started
+    enabled: true

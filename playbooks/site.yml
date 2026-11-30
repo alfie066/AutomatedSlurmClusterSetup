@@ -1,0 +1,19 @@
+---
+- name: Configure common cluster requirements
+  hosts: all
+  become: true
+
+  pre_tasks:
+    - name: Test connectivity to cluster nodes
+      ansible.builtin.ping:
+
+  roles:
+    - common
+
+
+- name: Configure Slurm nodes
+  hosts: controller:compute
+  become: true
+
+  roles:
+    - munge
