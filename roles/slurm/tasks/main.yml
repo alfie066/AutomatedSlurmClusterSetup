@@ -30,3 +30,19 @@
     owner: root
     group: root
     mode: "0644"
+
+- name: Create Slurm service group
+  ansible.builtin.group:
+    name: "{{ slurm_group }}"
+    gid: "{{ slurm_gid }}"
+    state: present
+
+- name: Create Slurm service user
+  ansible.builtin.user:
+    name: "{{ slurm_user }}"
+    uid: "{{ slurm_uid }}"
+    group: "{{ slurm_group }}"
+    system: true
+    create_home: false
+    shell: /sbin/nologin
+    state: present
