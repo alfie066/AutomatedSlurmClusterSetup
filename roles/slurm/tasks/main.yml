@@ -46,3 +46,21 @@
     create_home: false
     shell: /sbin/nologin
     state: present
+
+- name: Create Slurm controller state directory
+  ansible.builtin.file:
+    path: "{{ slurm_state_save_location }}"
+    state: directory
+    owner: "{{ slurm_user }}"
+    group: "{{ slurm_group }}"
+    mode: "0755"
+  when: inventory_hostname in groups['controller']
+
+- name: Create Slurmd spool directory
+  ansible.builtin.file:
+    path: "{{ slurmd_spool_dir }}"
+    state: directory
+    owner: root
+    group: root
+    mode: "0755"
+  when: inventory_hostname in groups['compute']

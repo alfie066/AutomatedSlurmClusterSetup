@@ -1,7 +1,15 @@
 ClusterName={{ cluster_name }}
 SlurmctldHost={{ groups['controller'][0] }}
 
+SlurmUser={{ slurm_user }}
 AuthType=auth/munge
+
+StateSaveLocation={{ slurm_state_save_location }}
+SlurmdSpoolDir={{ slurmd_spool_dir }}
+
+SelectType=select/cons_tres
+SelectTypeParameters=CR_Core
+SchedulerType=sched/backfill
 
 {% for node in groups['compute'] %}
 {{ hostvars[node]['slurmd_config']['stdout_lines'][0] }}
