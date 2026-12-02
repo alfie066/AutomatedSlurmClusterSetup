@@ -13,6 +13,7 @@ SchedulerType=sched/backfill
 
 SlurmctldPort={{ slurmctld_port }}
 SlurmdPort={{ slurmd_port }}
+SrunPortRange={{ srun_port_range }}
 
 {% for node in groups['compute'] %}
 {{ hostvars[node]['slurmd_config']['stdout_lines'][0] }}

@@ -16,3 +16,5 @@ slurmd_spool_dir: "/var/spool/slurmd"
 
 slurmctld_port: 6817
 slurmd_port: 6818
+
+srun_port_range: "60001-60100"

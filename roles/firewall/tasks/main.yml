@@ -14,3 +14,11 @@
     immediate: true
     state: enabled
   when: inventory_hostname in groups['compute']
+
+- name: Allow Slurm srun communication
+  ansible.posix.firewalld:
+    port: "{{ srun_port_range }}/tcp"
+    permanent: true
+    immediate: true
+    state: enabled
+  when: inventory_hostname in groups['controller']
