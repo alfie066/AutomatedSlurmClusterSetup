@@ -1,4 +1,0 @@
----
-cluster_name: "test_cluster"
-
-ansible_user: root

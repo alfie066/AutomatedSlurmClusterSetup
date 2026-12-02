@@ -1,0 +1,6 @@
+---
+cluster_name: "test_cluster"
+
+ansible_user: root
+
+slurm_partition_name: "compute"
