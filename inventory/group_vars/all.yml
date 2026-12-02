@@ -4,3 +4,8 @@ cluster_name: "test_cluster"
 ansible_user: root
 
 slurm_partition_name: "compute"
+
+slurm_user: "slurm"
+slurm_group: "slurm"
+slurm_uid: 981
+slurm_gid: 981
