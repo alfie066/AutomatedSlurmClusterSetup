@@ -14,3 +14,13 @@
     name: chronyd
     state: started
     enabled: true
+  
+- name: Correct significant clock offset
+  ansible.builtin.command:
+    cmd: chronyc makestep
+  changed_when: false
+
+- name: Wait for accurate time synchronization
+  ansible.builtin.command:
+    cmd: chronyc waitsync 30 0.1
+  changed_when: false
