@@ -1,0 +1,17 @@
+---
+- name: Install base Slurm package
+  ansible.builtin.package:
+    name: slurm
+    state: present
+
+- name: Install Slurm controller daemon
+  ansible.builtin.package:
+    name: slurm-slurmctld
+    state: present
+  when: inventory_hostname in groups['controller']
+
+- name: Install Slurm compute daemon
+  ansible.builtin.package:
+    name: slurm-slurmd
+    state: present
+  when: inventory_hostname in groups['compute']

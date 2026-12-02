@@ -10,10 +10,16 @@
   roles:
     - common
 
-
 - name: Configure Slurm nodes
   hosts: controller:compute
   become: true
 
   roles:
     - munge
+
+- name: Configure Slurm software
+  hosts: controller:compute
+  become: true
+
+  roles:
+    - slurm
