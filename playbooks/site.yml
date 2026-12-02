@@ -10,6 +10,13 @@
   roles:
     - common
 
+- name: Configure Slurm network access
+  hosts: controller:compute
+  become: true
+
+  roles:
+    - firewall
+
 - name: Configure Slurm nodes
   hosts: controller:compute
   become: true

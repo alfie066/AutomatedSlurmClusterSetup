@@ -13,3 +13,6 @@ slurm_gid: 981
 slurm_state_save_location: "/var/spool/slurmctld"
 
 slurmd_spool_dir: "/var/spool/slurmd"
+
+slurmctld_port: 6817
+slurmd_port: 6818
