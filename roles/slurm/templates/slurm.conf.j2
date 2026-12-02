@@ -4,7 +4,7 @@ SlurmctldHost={{ groups['controller'][0] }}
 AuthType=auth/munge
 
 {% for node in groups['compute'] %}
-{{ hostvars[node]['slurmd_config']['stdout'] }}
+{{ hostvars[node]['slurmd_config']['stdout_lines'][0] }}
 {% endfor %}
 
 PartitionName={{ slurm_partition_name }} Nodes={{ groups['compute'] | join(',') }} Default=YES State=UP
