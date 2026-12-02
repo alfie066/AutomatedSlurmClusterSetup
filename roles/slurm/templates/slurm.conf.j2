@@ -11,6 +11,9 @@ SelectType=select/cons_tres
 SelectTypeParameters=CR_Core
 SchedulerType=sched/backfill
 
+SlurmctldPort={{ slurmctld_port }}
+SlurmdPort={{ slurmd_port }}
+
 {% for node in groups['compute'] %}
 {{ hostvars[node]['slurmd_config']['stdout_lines'][0] }}
 {% endfor %}
