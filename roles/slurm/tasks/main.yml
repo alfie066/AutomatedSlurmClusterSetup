@@ -64,3 +64,17 @@
     group: root
     mode: "0755"
   when: inventory_hostname in groups['compute']
+
+- name: Ensure Slurm controller daemon is running and enabled
+  ansible.builtin.service:
+    name: slurmctld
+    state: started
+    enabled: true
+  when: inventory_hostname in groups['controller']
+
+- name: Ensure Slurm compute daemon is running and enabled
+  ansible.builtin.service:
+    name: slurmd
+    state: started
+    enabled: true
+  when: inventory_hostname in groups['compute']
